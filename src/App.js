@@ -1,23 +1,36 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import studentProfile from "./data/student";
+import initialFriends from "./data/friends";
+import StudentProfile from "./components/StudentProfile";
+import FriendList from "./components/FriendList";
+import "./App.css";
 
 function App() {
+  const [isOnline, setIsOnline] = useState(studentProfile.isOnline);
+  const [friends, setFriends] = useState(initialFriends);
+
+  const handleToggleStatus = () => {
+    setIsOnline((prev) => !prev);
+  };
+
+  const handleToggleFollow = (friendId) => {
+    setFriends((prevFriends) =>
+      prevFriends.map((friend) =>
+        friend.id === friendId
+          ? { ...friend, isFollowing: !friend.isFollowing }
+          : friend
+      )
+    );
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="profile-card">
+      <StudentProfile
+        student={studentProfile}
+        isOnline={isOnline}
+        onToggleStatus={handleToggleStatus}
+      />
+      <FriendList friends={friends} onToggleFollow={handleToggleFollow} />
     </div>
   );
 }
