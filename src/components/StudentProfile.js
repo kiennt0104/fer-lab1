@@ -28,7 +28,15 @@ function StudentProfile({ student, isOnline, onToggleStatus }) {
         </p>
         <p> <strong>Class:</strong> {student.className}</p>
         <p><strong> Subject:</strong> {student.subject}</p>
-        <p><strong>Hobbies:</strong> {student.hobbies.join(", ")}</p>
+        <p>
+          <strong>Hobbies:</strong>{" "}
+          {student.hobbies.map((hobby, index) => (
+            <span key={index}>
+              {hobby}
+              {index < student.hobbies.length - 1 ? ", " : ""}
+            </span>
+          ))}
+        </p>
       </div>
 
       <div>
